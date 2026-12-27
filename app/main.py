@@ -1,6 +1,8 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 
 from rag.pipeline import Pipeline
@@ -13,11 +15,16 @@ class Question(BaseModel):
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.rag = Pipeline()
-    app.state.rag.ingest("data")  # documents are added through the repo, not by web users
+    app.state.rag.ingest(Path(__file__).resolve().parent.parent / "data")  # documents are added through the repo, not by web users
     yield
 
 
 app = FastAPI(title="Ask My Docs", lifespan=lifespan)
+
+
+@app.get("/", include_in_schema=False)
+def home():
+    return RedirectResponse("/docs")
 
 
 @app.get("/health")
