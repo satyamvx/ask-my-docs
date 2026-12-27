@@ -5,45 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ask the Rulebook</title>
 <style>
-:root{--bg:#eef1f4;--card:#fff;--ink:#17233b;--muted:#576278;--line:#d5dbe4;--blue:#2747c7;--mark:#ffe45c;
---serif:"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#111a2e;--card:#1a2540;--ink:#e8edf7;--muted:#a3aec6;--line:#313e5e;--blue:#94a9ff;--mark:#6b5a00}}
+:root{color-scheme:dark;--bg:#1b1e2b;--card:#232738;--ink:#d6dcf0;--muted:#8f99bd;--line:#353b55;--blue:#82aaff;--mark:#4d4420;--string:#c3e88d;--key:#c792ea;
+--mono:ui-monospace,"SFMono-Regular","JetBrains Mono",Menlo,Consolas,monospace;--serif:var(--mono);--sans:var(--mono)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans)}
 main{max-width:640px;margin:0 auto;padding:32px 18px 48px}
-h1{font:700 clamp(2.1rem,10vw,3.2rem)/1.05 var(--serif);margin:0 0 10px;letter-spacing:-.02em}
+h1{font:700 clamp(1.5rem,7vw,2.3rem)/1.2 var(--mono);margin:0 0 10px}
 p{margin:0}
 .intro{color:var(--muted);max-width:44ch}
-form{margin:24px 0 12px;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:6px;display:flex;gap:6px}
+form{margin:24px 0 12px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px;display:flex;gap:6px}
 input{flex:1;min-width:0;border:0;background:transparent;color:inherit;font:inherit;padding:12px 10px;outline:0}
 form:focus-within{border-color:var(--blue)}
 button{font:inherit;cursor:pointer}
-form button{border:0;border-radius:9px;background:var(--ink);color:var(--bg);font-weight:600;padding:0 20px}
+form button{border:0;border-radius:5px;background:var(--blue);color:var(--bg);font-weight:600;padding:0 20px}
 button:disabled{opacity:.55;cursor:wait}
 button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .tries{display:flex;flex-wrap:wrap;gap:8px}
-.tries button{background:transparent;color:var(--blue);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:.9rem}
+.tries button{background:transparent;color:var(--blue);border:1px solid var(--line);border-radius:5px;padding:7px 11px;font-size:.8rem;text-align:left}
 #out{margin-top:30px}
 .question{color:var(--muted);margin-bottom:8px}
-.answer{font:1.45rem/1.4 var(--serif)}
-.page{margin-top:20px;background:var(--card);border-radius:4px 14px 14px 4px;border-left:5px solid var(--blue);padding:18px 18px 20px}
-.page h2{font:700 1.05rem var(--serif);margin:0 0 8px}
-.page p{font-family:var(--serif);line-height:1.7}
+.answer{font:1.05rem/1.6 var(--mono);color:var(--string)}
+.page{margin-top:20px;background:var(--card);border-radius:8px;border:1px solid var(--line);padding:18px 18px 20px}
+.page h2{font:700 .9rem var(--mono);color:var(--key);margin:0 0 8px}
+.page p{font-size:.88rem;line-height:1.75}
 mark{background:linear-gradient(transparent 12%,var(--mark) 12%,var(--mark) 92%,transparent 92%);color:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .file,.meta{color:var(--muted);font-size:.85rem}
 .file{margin-top:10px}
 .meta{margin-top:18px}
 details{margin-top:8px;font-size:.9rem;color:var(--muted)}
 summary{cursor:pointer}
-ol{padding-left:20px;margin:8px 0}
+ol{list-style:none;padding:0;margin:8px 0}
+li{display:grid;grid-template-columns:1fr 72px 4.5ch;gap:10px;align-items:center;margin:6px 0}
+meter{width:100%;height:10px}
+pre{margin:8px 0 0;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow-x:auto;font:.78rem/1.6 var(--mono);color:var(--ink)}
 footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-size:.85rem;color:var(--muted)}
 a{color:var(--blue)}
 </style>
 </head>
 <body>
 <main>
-  <h1>Ask the rulebook</h1>
-  <p class="intro">Get an answer with the exact passage it came from. If the rulebook doesn't say, you'll be told.</p>
+  <h1>ask-my-docs</h1>
+  <p class="intro">Question a rulebook with hybrid search. Answers cite their source, or say they don't know.</p>
   <form id="form">
     <input id="q" aria-label="Your question" placeholder="What is the revaluation fee?" minlength="3" maxlength="500" required autocomplete="off">
     <button id="go">Ask</button>
@@ -85,7 +87,7 @@ function show(question, data) {
   out.replaceChildren(el('p', question, 'question'), el('p', answer, 'answer'));
   for (const c of data.citations) {
     const page = el('article', '', 'page');
-    page.append(el('h2', c.section), passage(c.text, answer), el('p', 'From ' + c.source, 'file'));
+    page.append(el('h2', c.source + ' › ' + c.section), passage(c.text, answer));
     out.append(page);
   }
   out.append(el('p', data.citations.length
@@ -93,10 +95,20 @@ function show(question, data) {
     : 'No passage answers this. Try asking about attendance, exams, fees, the library or the hostel.', 'meta'));
   if (data.retrieved.length) {
     const details = el('details'), list = el('ol');
-    for (const r of data.retrieved) list.append(el('li', r.section + ', match score ' + r.score));
-    details.append(el('summary', 'Sections searched'), list);
+    for (const r of data.retrieved) {
+      const row = el('li'), bar = el('meter');
+      bar.min = 0; bar.max = 1; bar.value = r.score;
+      bar.setAttribute('aria-label', 'Match score');
+      row.append(el('span', r.section), bar, el('span', r.score.toFixed(2)));
+      list.append(row);
+    }
+    details.open = true;
+    details.append(el('summary', 'Retrieval scores'), list);
     out.append(details);
   }
+  const raw = el('details');
+  raw.append(el('summary', 'Raw JSON response'), el('pre', JSON.stringify(data, null, 2)));
+  out.append(raw);
 }
 
 async function ask(question) {
