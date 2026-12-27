@@ -3,6 +3,8 @@
 Hybrid RAG question answering over your documents, with citations, refusal and an evaluation suite.
 The included rulebook is **fictional** sample data.
 
+**Live demo:** https://ask-my-docs-beige.vercel.app
+
 ```mermaid
 flowchart LR
   D[Documents] --> C[Semantic chunking] --> S[(pgvector)]
