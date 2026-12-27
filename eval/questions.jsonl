@@ -1,0 +1,50 @@
+{"question": "What is the minimum attendance required?", "section": "Attendance", "expected": "75"}
+{"question": "Who can apply for attendance condonation?", "section": "Attendance", "expected": "medical"}
+{"question": "What is the condonation fee?", "section": "Attendance", "expected": "500"}
+{"question": "What happens if attendance is below 65 percent?", "section": "Attendance", "expected": "detained"}
+{"question": "How many marks does the end semester examination carry?", "section": "Examinations", "expected": "60"}
+{"question": "How many total marks are needed to pass a course?", "section": "Examinations", "expected": "40"}
+{"question": "What should students carry to the examination hall?", "section": "Examinations", "expected": "hall ticket"}
+{"question": "How late can a student enter the examination?", "section": "Examinations", "expected": "30"}
+{"question": "Are mobile phones allowed in the examination hall?", "section": "Examinations", "expected": "banned"}
+{"question": "What is the deadline for revaluation applications?", "section": "Revaluation", "expected": "10 days"}
+{"question": "How much is the revaluation fee?", "section": "Revaluation", "expected": "800"}
+{"question": "When is the revaluation fee refunded?", "section": "Revaluation", "expected": "10 or more"}
+{"question": "What does a photocopy of the answer script cost?", "section": "Revaluation", "expected": "300"}
+{"question": "When is the supplementary examination held?", "section": "Supplementary Examinations", "expected": "45"}
+{"question": "What is the supplementary examination fee?", "section": "Supplementary Examinations", "expected": "1000"}
+{"question": "What is the highest grade in a supplementary examination?", "section": "Supplementary Examinations", "expected": "B"}
+{"question": "How many points is grade O?", "section": "Grading", "expected": "10 points"}
+{"question": "What CGPA is needed for distinction?", "section": "Grading", "expected": "8.5"}
+{"question": "What CGPA leads to academic probation?", "section": "Grading", "expected": "5.0"}
+{"question": "How many books can undergraduate students borrow?", "section": "Library", "expected": "4 books"}
+{"question": "How long can postgraduate students keep library books?", "section": "Library", "expected": "30 days"}
+{"question": "What is the late fine for library books?", "section": "Library", "expected": "Rs 5"}
+{"question": "What are the library opening hours?", "section": "Library", "expected": "8 am"}
+{"question": "What if I lose a library book?", "section": "Library", "expected": "twice"}
+{"question": "By what time must hostel residents return?", "section": "Hostel", "expected": "9.30"}
+{"question": "Who gives permission for overnight leave?", "section": "Hostel", "expected": "warden"}
+{"question": "How much is the hostel caution deposit?", "section": "Hostel", "expected": "10000"}
+{"question": "When are hostel visitors allowed?", "section": "Hostel", "expected": "Sundays"}
+{"question": "Can I use electric cooking appliances in my room?", "section": "Hostel", "expected": "prohibited"}
+{"question": "When must tuition fees be paid?", "section": "Tuition Fees", "expected": "15 days"}
+{"question": "What is the penalty for late fee payment?", "section": "Tuition Fees", "expected": "Rs 100"}
+{"question": "Can tuition fees be paid in instalments?", "section": "Tuition Fees", "expected": "two instalments"}
+{"question": "What refund do I get if I withdraw before classes begin?", "section": "Tuition Fees", "expected": "90"}
+{"question": "How much tuition does the merit scholarship cover?", "section": "Scholarships", "expected": "50 percent"}
+{"question": "What CGPA does the scholarship require?", "section": "Scholarships", "expected": "9.0"}
+{"question": "When do scholarship applications close?", "section": "Scholarships", "expected": "31 August"}
+{"question": "How long is the mandatory internship?", "section": "Internships and Placement", "expected": "8 week"}
+{"question": "What CGPA is needed to register for placement?", "section": "Internships and Placement", "expected": "6.0"}
+{"question": "Can a student with a job offer attend more placement drives?", "section": "Internships and Placement", "expected": "double"}
+{"question": "What is the punishment for ragging?", "section": "Discipline", "expected": "expulsion"}
+{"question": "What happens for plagiarism in a project report?", "section": "Discipline", "expected": "zero"}
+{"question": "What does a duplicate identity card cost?", "section": "Identity Cards", "expected": "200"}
+{"question": "Who won the cricket world cup?", "section": null, "expected": null}
+{"question": "What is the capital of France?", "section": null, "expected": null}
+{"question": "Does the institute offer a swimming pool membership?", "section": null, "expected": null}
+{"question": "What is the salary of the director?", "section": null, "expected": null}
+{"question": "How do I apply for a passport?", "section": null, "expected": null}
+{"question": "What food is served in the canteen on Mondays?", "section": null, "expected": null}
+{"question": "Is there a bus service from the railway station?", "section": null, "expected": null}
+{"question": "What is the MBA entrance exam cutoff?", "section": null, "expected": null}
