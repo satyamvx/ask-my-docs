@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import RedirectResponse
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from rag.pipeline import Pipeline
@@ -24,7 +24,7 @@ app = FastAPI(title="Ask My Docs", lifespan=lifespan)
 
 @app.get("/", include_in_schema=False)
 def home():
-    return RedirectResponse("/docs")
+    return FileResponse(Path(__file__).resolve().parent / "static" / "index.html")
 
 
 @app.get("/health")
